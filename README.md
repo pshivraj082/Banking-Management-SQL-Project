@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./banking%20management.png" alt="Banking Management SQL Project" width="100%">
+  <img src="./docs/banking%20management.png" alt="Banking Management SQL Project" width="100%">
 </p>
 
 # Banking Management & Financial Transaction Analysis using MySQL
@@ -121,7 +121,7 @@ The database consists of seven tables:
 
 ## ER Diagram
 <p align="center">
-  <img src="./er%20diagram.png" alt="Banking Database ER Diagram" width="100%">
+  <img src="./docs/er%20diagram.png" alt="Banking Database ER Diagram" width="100%">
 </p>
 
 ## Advantages
