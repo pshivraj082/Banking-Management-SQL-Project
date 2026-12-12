@@ -130,90 +130,125 @@ The database consists of seven tables:
 Query:
 mysql> select Customer_name,city from customers;
 
+![Query 1 Output](./docs/query1.png)
+
 ### Q2. Find customers born after 1 January 2000.
 Query:
 mysql> select * from customers where date_of_birth > '2000-01-01';
 
+![Query 2 Output](./docs/query2.png)
+
 ### Q3. Display customers whose names start with the letter 'A'.
 Query:
 mysql> select * from customers where customer_name like 'A%';
+
+![Query 3 Output](./docs/query3.png)
 
 
 ### Q4. Find the total number of branches in each state.
 Query:
 mysql> select state,count(*) as total_branches from branches group by state;
 
+![Query 4 Output](./docs/query4.png)
+
 
 ### Q5. Find the account type with the highest minimum balance.
 Query:
 mysql> select * from account_type where minimum_balance = (select max(minimum_balance) from account_type);
+
+![Query 5 Output](./docs/query5.png)
 
 
 ### Q6. Find the maximum transaction amount for each transaction type. 
 Query:
 mysql> select transaction_type,max(amount) from transactions group by transaction_type;
 
+![Query 6 Output](./docs/query6.png)
+
 
 ### Q7. Find the total loan amount issued.
 Query:
 mysql> select sum(loan_amount) as total_loan_amount from loans;
 
+![Query 7 Output](./docs/query7.png)
+
 ### Q8. Find failed loan payments.
 Query:
 mysql> select * from loan_payments where payment_status='failed';
 
+![Query 8 Output](./docs/query8.png)
+
 ### Q9. Display customer names along with their account numbers and balances.
 Query:
 mysql> select customer_name,account_id,balance from customers inner join accounts on customers.customer_id = accounts.customer_id;
+
+![Query 9 Output](./docs/query9.png)
 
 
 ### Q10. Display customer names and account_type and their branch names.
 Query:
 mysql> select customer_name,account_type,branch_name from customers inner join accounts on customers.customer_id = accounts.customer_id inner join account_type on account_type.account_type_id = accounts.account_type_id inner join branches on accounts.branch_id = branches.branch_id;
 
+![Query 10 Output](./docs/query10.png)
+
 
 ### Q11. Find the total balance held by each customer.
 Query:
 mysql> select accounts.customer_id,customer_name,sum(balance) as total_balance from customers inner join accounts on customers.customer_id = accounts.customer_id group by accounts.customer_id;
+
+![Query 11 Output](./docs/query11.png)
 
 
 ### Q12. Find the number of accounts held by each customer.
 Query:
 mysql> select accounts.customer_id,customer_name,count(*) as total_accounts from customers inner join accounts on customers.customer_id = accounts.customer_id group by accounts.customer_id;
 
+![Query 12 Output](./docs/query12.png)
+
 
 ### Q13. Find the total balance available in each branch.
 Query:
 mysql> select branch_name,sum(balance) as total_balance from branches inner join accounts on branches.branch_id = accounts.branch_id group by branch_name;
+
+![Query 13 Output](./docs/query13.png)
 
 
 ### Q14. Find pairs of customers who belongs to the same city,avoid duplicates.
 Query:
 mysql> select c1.customer_name,c2.customer_name,c1.city from customers as c1 join customers as c2 on c1.city=c2.city where c1.customer_id < c2.customer_id;
 
+![Query 14 Output](./docs/query14.png)
+
 
 ### Q15. Find the total successful transaction amount for each customer.
 Query:
 mysql> select customer_name,sum(amount) as total_successful_tansaction_amount from customers join accounts on customers.customer_id = accounts.customer_id join transactions on transactions.account_id = accounts.account_id where transaction_status = 'success' group by customer_name;
 
+![Query 15 Output](./docs/query15.png)
 
 ### Q16. Find the account with the second-highest balance.
 Query:
 mysql> select * from accounts where balance = (select max(balance) from accounts where balance < ( select max(balance) from accounts));
 
+![Query 16 Output](./docs/query16.png)
 
 ### Q17. Find the highest loan amount for each loan type.
 Query:
 mysql> select loan_type,max(loan_amount) as max_loan_type from loans group by loan_type;
 
+![Query 17 Output](./docs/query17.png)
+
 ### Q18. Find branches whose total loan amount is greater than the average branch loan amount.
 Query:
 mysql> select branch_name,sum(loan_amount) as total_loan_amount from branches inner join loans on branches.branch_id = loans.branch_id group by branch_name having sum(loan_amount) > (select avg(loan_amount) from loans);
+
+![Query 18 Output](./docs/query18.png)
 
 ### Q19. Classify accounts into three categories:
 - High Balance: above ₹1,00,000
 - Medium Balance: ₹50,000–₹1,00,000
 - Low Balance: below ₹50,000
+  
 Query:
 mysql> select
     -> case
@@ -226,6 +261,7 @@ mysql> select
     -> group by
     -> balance_categories;
 
+![Query 19 Output](./docs/query19.png)
 
 ### Q20. Display the total number of successful and failed transactions in separate columns.
 Query:
@@ -239,6 +275,8 @@ mysql> select
     -> group by
     -> transaction_categories;
 
+  ![Query 20 Output](./docs/query20.png)
+
 
 ### Q21. Display each loan type with the number of active and closed loans in separate columns.
 Query:
@@ -250,6 +288,8 @@ mysql> select
     -> group by
     -> loan_type;
 
+![Query 21 Output](./docs/query21.png)
+
 
 ### Q22. Calculate the percentage of successful transactions out of all transactions.
 Query:
@@ -257,43 +297,58 @@ mysql> select
     -> (((select count(*) from transactions where transaction_status = 'success')/(select count(*) from transactions))*100)
     -> as percentage_of_successful_transactions;
 
+![Query 22 Output](./docs/query22.png)
+
 ### Q23. Rank all accounts based on their balances, highest first.
 Query:
 mysql> select account_id,account_number,balance,rank() over (order by balance desc) as account_rank from accounts;
+
+![Query 23 Output](./docs/query23.png)
 
 
 ### Q24. Rank customers based on their total account balances.
 Query:
 mysql> select customer_id,sum(balance) as total_balance,rank() over(order by sum(balance) desc) as customer_rank from accounts group by customer_id;
 
+![Query 24 Output](./docs/query24.png)
+
 ### Q25. Find the top two highest-paid loans in each loan type.
 Query:
 mysql> select * from (select loan_id,customer_id,loan_type,loan_amount,dense_rank() over (partition by loan_type order by loan_amount desc) as loan_rank from loans) as ranked_loans where loan_rank <= 2;
+
+![Query 25 Output](./docs/query25.png)
 
 ### Q26. Find the highest transaction amount for each account using PARTITION BY.
 Query:
 mysql> select transaction_id,account_id,amount,max(amount) over (partition by account_id) as highest_transaction_amount from transactions;
 
+![Query 26 Output](./docs/query26.png)
 
 ### Q27. Calculate a running total of transaction amounts ordered by transaction date.
 Query:
 mysql> select transaction_id,account_id,transaction_date,amount,sum(amount) over (order by transaction_date) as running_total from transactions;
+
+![Query 27 Output](./docs/query27.png)
 
 
 ### Q28. Display each loan payment along with the previous payment amount.
 Query:
 mysql> select payment_id,loan_id,payment_date,payment_amount,lag(payment_amount) over (order by payment_date) AS previous_payment_amount from loan_payments;
 
+![Query 28 Output](./docs/query28.png)
+
 
 ### Q29. Find the top three customers based on their total loan amounts.
 Query:
 mysql> select customer_id,sum(loan_amount) as total_loan_amount from loans group by customer_id order by total_loan_amount desc limit 3;
 
+![Query 29 Output](./docs/query29.png)
 
 ### Q30. Using a CTE, calculate the total balance held by each customer and display customers whose total balance exceeds ₹1,00,000.
 Query:
 mysql> with customer_balance as (select customer_id,sum(balance) as total_balance from accounts group by customer_id) select customer_id,total_balance from customer_balance where total_balance > 100000;
 
+![Query 30 Output](./docs/query30.png)
 
 ## Advantages
 
