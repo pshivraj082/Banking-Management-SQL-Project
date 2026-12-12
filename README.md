@@ -355,17 +355,17 @@ mysql> with customer_balance as (select customer_id,sum(balance) as total_balanc
 ![Query 30 Output](./docs/query30.png)
 
 ## Advantages
-- ➤Organized relational database structure.
-- ➤Demonstrates practical implementation of primary and foreign keys.
-- ➤Provides experience working with multiple related tables.
-- ➤Covers basic, intermediate, and advanced SQL concepts.
-- ➤Helps develop analytical and problem-solving skills.
+- ➤ Organized relational database structure.
+- ➤ Demonstrates practical implementation of primary and foreign keys.
+- ➤ Provides experience working with multiple related tables.
+- ➤ Covers basic, intermediate, and advanced SQL concepts.
+- ➤ Helps develop analytical and problem-solving skills.
 
 ## Limitations
-- ➤The project is database-focused and does not include a graphical user interface.
-- ➤It uses sample banking data rather than live banking records.
-- ➤It does not implement real-time banking transactions.
-- ➤Loan repayment analysis does not include a complete interest and amortization calculation.
+- ➤ The project is database-focused and does not include a graphical user interface.
+- ➤ It uses sample banking data rather than live banking records.
+- ➤ It does not implement real-time banking transactions.
+- ➤ Loan repayment analysis does not include a complete interest and amortization calculation.
 
 ## Future Scope
 - ➤ Develop a web-based or GUI-based banking application.
@@ -376,6 +376,6 @@ mysql> with customer_balance as (select customer_id,sum(balance) as total_balanc
 - ➤ Implement role-based access control for different banking users.
 
 ## Conclusion
-- ➤The Banking Management & Financial Transaction Analysis project demonstrates the practical application of MySQL in designing and managing a relational database.
-- ➤It provides hands-on experience in handling customer records, bank accounts, financial transactions, and loan information while applying SQL concepts ranging from basic queries to advanced analytical techniques.
-- ➤The project strengthens understanding of relational database management, SQL querying, and data analysis in a banking environment.
+- ➤ The Banking Management & Financial Transaction Analysis project demonstrates the practical application of MySQL in designing and managing a relational database.
+- ➤ It provides hands-on experience in handling customer records, bank accounts, financial transactions, and loan information while applying SQL concepts ranging from basic queries to advanced analytical techniques.
+- ➤ The project strengthens understanding of relational database management, SQL querying, and data analysis in a banking environment.
