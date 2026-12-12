@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./banking%20management.png" alt="Banking Management SQL Project" width="100%">
+</p>
+
 # Banking Management & Financial Transaction Analysis using MySQL
 
 The Banking Management System Database is designed to manage and analyze banking operations, including customer information, bank branches, accounts, financial transactions, loans, and loan repayments. It demonstrates essential database functionalities such as account management, transaction tracking, and loan analysis using MySQL.
