@@ -37,6 +37,14 @@ Record loan repayment amounts, payment dates, and payment statuses.
 ### 7. Data Analysis & Reporting
 Use SQL queries to analyze customer balances, transaction activities, loan records, branch performance, and repayment information.
 
+## Tools & Technologies Used
+
+MySQL Community Server 8.0 – Database Management System
+
+MySQL Workbench – Database design, administration, and query execution
+
+SQL – Data definition, manipulation, retrieval, and analysis
+
 ## Database Design
 
 The database consists of seven tables:
@@ -110,6 +118,11 @@ The database consists of seven tables:
 | payment_amount | DECIMAL(12,2) | Loan repayment amount |
 | payment_date | DATE | Date of loan payment |
 | payment_status | VARCHAR(20) | Payment status |
+
+## ER Diagram
+<p align="center">
+  <img src="./er%20diagram.png" alt="Banking Database ER Diagram" width="100%">
+</p>
 
 ## Advantages
 
