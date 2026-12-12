@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/banking%20management.png" alt="Banking Management SQL Project" width="100%">
+  <img src="./docs/banking_management.png" alt="Banking Management SQL Project" width="100%">
 </p>
 
 # Banking Management & Financial Transaction Analysis using MySQL
