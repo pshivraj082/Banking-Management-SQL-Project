@@ -124,6 +124,10 @@ The database consists of seven tables:
   <img src="./docs/er%20diagram.png" alt="Banking Database ER Diagram" width="100%">
 </p>
 
+## Project Results
+
+[Banking Database SQL Script](./data/banking_database.sql)
+
 ## SQL Query Tasks
 
 ### Q1. Display only customer names and their cities.
